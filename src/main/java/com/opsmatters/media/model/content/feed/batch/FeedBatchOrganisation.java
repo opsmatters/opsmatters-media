@@ -32,7 +32,6 @@ public class FeedBatchOrganisation
     private Site site;
     private ContentConfig config;
     private List<Content> items;
-    private String bucket;
     private ContentDAO dao;
 
     /**
@@ -140,22 +139,6 @@ public class FeedBatchOrganisation
     public int numItems()
     {
         return items != null ? items.size() : -1;
-    }
-
-    /**
-     * Returns the bucket used for the last file copy.
-     */
-    public String getBucket()
-    {
-        return bucket;
-    }
-
-    /**
-     * Sets the bucket used for the last file copy.
-     */
-    public void setBucket(String bucket)
-    {
-        this.bucket = bucket;
     }
 
     /**

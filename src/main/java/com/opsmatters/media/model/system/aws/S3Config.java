@@ -27,7 +27,6 @@ import com.opsmatters.media.model.ConfigParser;
 public class S3Config extends AwsConfig
 {
     private String configBucket = "";
-    private String contentBucket = "";
     private String backupBucket = "";
 
     /**
@@ -54,7 +53,6 @@ public class S3Config extends AwsConfig
         if(obj != null)
         {
             setConfigBucket(obj.getConfigBucket());
-            setContentBucket(obj.getContentBucket());
             setBackupBucket(obj.getBackupBucket());
         }
     }
@@ -73,22 +71,6 @@ public class S3Config extends AwsConfig
     public void setConfigBucket(String configBucket)
     {
         this.configBucket = configBucket;
-    }
-
-    /**
-     * Returns the content bucket for the S3 configuration.
-     */
-    public String getContentBucket()
-    {
-        return contentBucket;
-    }
-
-    /**
-     * Sets the content bucket for the S3 configuration.
-     */
-    public void setContentBucket(String contentBucket)
-    {
-        this.contentBucket = contentBucket;
     }
 
     /**
@@ -125,7 +107,6 @@ public class S3Config extends AwsConfig
         // The config attribute names
         private static final String REGION = "region";
         private static final String CONFIG_BUCKET = "config-bucket";
-        private static final String CONTENT_BUCKET = "content-bucket";
         private static final String BACKUP_BUCKET = "backup-bucket";
 
         private S3Config ret = null;
@@ -151,8 +132,6 @@ public class S3Config extends AwsConfig
                 ret.setRegion((String)map.get(REGION));
             if(map.containsKey(CONFIG_BUCKET))
                 ret.setConfigBucket((String)map.get(CONFIG_BUCKET));
-            if(map.containsKey(CONTENT_BUCKET))
-                ret.setContentBucket((String)map.get(CONTENT_BUCKET));
             if(map.containsKey(BACKUP_BUCKET))
                 ret.setBackupBucket((String)map.get(BACKUP_BUCKET));
 

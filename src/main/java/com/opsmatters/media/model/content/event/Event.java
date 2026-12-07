@@ -84,52 +84,6 @@ public class Event extends Resource<EventDetails>
     }
 
     /**
-     * Constructor that takes a spreadsheet row.
-     */
-    public Event(Site site, String code, String[] values) throws DateTimeParseException
-    {
-        this();
-        init();
-
-        setSiteId(site.getId());
-
-        String id = values[0];
-        String pubdate = values[1];
-        String startDate = values[2];
-        String endDate = values[3];
-        String timezone = values[4];
-        String title = values[5];
-        String summary = values[6];
-        String description = values[7];
-        String organisation = values[8];
-        String eventType = values[9];
-        String location = values[10];
-        String url = values[11];
-        String linkText = values[12];
-        String thumbnail = values[13];
-        String thumbnailText = values[14];
-        String thumbnailTitle = values[15];
-        String createdBy = values[16];
-        String published = values[17];
-
-        setCode(code);
-        setId(Integer.parseInt(id.substring(id.lastIndexOf("-")+1)));
-        setPublishedDateAsString(pubdate);
-        setStartDateAsString(startDate);
-        setEndDateAsString(endDate);
-        setTimeZone(timezone);
-        setTitle(title);
-        setSummary(summary);
-        setDescription(description);
-        setEventType(eventType);
-        setLocation(location);
-        setUrl(url, false);
-        setLinkText(linkText);
-        setCreatedBy(createdBy);
-        setPublished(published != null && published.equals("1"));
-    }
-
-    /**
      * Returns the attributes as a JSON object.
      */
     @Override

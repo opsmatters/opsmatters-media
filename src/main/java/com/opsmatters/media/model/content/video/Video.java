@@ -88,57 +88,6 @@ public class Video extends Article<VideoDetails>
     }
 
     /**
-     * Constructor that takes a spreadsheet row.
-     */
-    public Video(Site site, String code, String[] values) throws DateTimeParseException
-    {
-        this();
-        init();
-
-        setSiteId(site.getId());
-
-        String id = values[0];
-        String pubdate = values[1];
-        String title = values[2];
-        String summary = values[3];
-        String description = values[4];
-        String organisation = values[5];
-        String tags = values[6];
-        String videoUrl = values[7];
-        String videoType = values[8];
-        String thumbnail = values[9];
-        String thumbnailText = values[10];
-        String thumbnailTitle = values[11];
-        String channelTitle = values[12];
-        String channelUrl = values[13];
-        String createdBy = values[14];
-        String published = values[15];
-        String promote = values[16];
-        String newsletter = values[17];
-
-        VideoProvider provider = VideoProviders.matchesTag(videoUrl);
-
-        setCode(code);
-        setId(Integer.parseInt(id.substring(id.lastIndexOf("-")+1)));
-        setPublishedDateAsString(pubdate);
-        setTitle(title);
-        setSummary(summary);
-        setDescription(description);
-        setTags(tags);
-        if(provider != null)
-            setVideoId(provider.getVideoId(videoUrl));
-        setVideoType(videoType);
-        setProviderId(provider.getProviderId());
-        setChannelTitle(channelTitle);
-        if(provider != null)
-            setChannelId(provider.getChannelId(channelUrl));
-        setCreatedBy(createdBy);
-        setPublished(published != null && published.equals("1"));
-        setPromoted(promote != null && promote.equals("1"));
-        setNewsletter(newsletter != null && newsletter.equals("1"));
-    }
-
-    /**
      * Returns the attributes as a JSON object.
      */
     @Override

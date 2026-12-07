@@ -56,6 +56,7 @@ public enum ParameterName
     MAX_CHANNEL_POST_AGE("max-channel-post-age"),
     MIN_WEBINAR_DURATION("min-webinar-duration"),
     SUSPECT_WORDS("suspect-words"),
+    USER_AGENT("user-agent"),
     LAST_ACTIVITY("last-activity"),
     SHUTDOWN("shutdown"),
     AUTO_SHUTDOWN("auto-shutdown"),

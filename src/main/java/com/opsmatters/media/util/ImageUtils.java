@@ -53,10 +53,13 @@ import org.apache.batik.bridge.ViewBox;
 import org.apache.batik.anim.dom.SAXSVGDocumentFactory;
 import org.apache.batik.util.SVGConstants;
 import org.apache.batik.util.XMLResourceDescriptor;
-import com.opsmatters.media.model.content.ImageAlignment;
+import com.opsmatters.media.cache.admin.Parameters;
 import com.opsmatters.media.model.FileFormat;
+import com.opsmatters.media.model.HttpHeaders;
+import com.opsmatters.media.model.content.ImageAlignment;
 
-import static com.opsmatters.media.model.HttpConstants.*;
+import static com.opsmatters.media.model.admin.ParameterType.*;
+import static com.opsmatters.media.model.admin.ParameterName.*;
 import static com.opsmatters.media.model.content.ImageAlignment.*;
 
 /**
@@ -74,6 +77,16 @@ public class ImageUtils
      * Number of mm in a pixel.
      */
     private static final double MM_TO_PX = 3.7795275591d;
+
+    /**
+     * The default read timeout for a HTTP connection in milliseconds.
+     */
+    public static final int DEFAULT_READ_TIMEOUT = 10000;
+
+    /**
+     * The default connect timeout for a HTTP connection in milliseconds.
+     */
+    public static final int DEFAULT_CONNECT_TIMEOUT = 5000;
 
     static
     {
@@ -101,11 +114,11 @@ public class ImageUtils
         try
         {
             conn = (HttpURLConnection)url.openConnection();
-            conn.setRequestProperty(USER_AGENT, DEFAULT_USER_AGENT);
+            conn.setRequestProperty(HttpHeaders.USER_AGENT,
+                Parameters.get(SYSTEM, USER_AGENT).getValue());
             conn.setReadTimeout(DEFAULT_READ_TIMEOUT);
             conn.setConnectTimeout(DEFAULT_CONNECT_TIMEOUT);
             TrustAnyTrustManager.setTrustManager(conn);
-
             stream = conn.getInputStream();
             ret = ImageIO.read(stream);
         }

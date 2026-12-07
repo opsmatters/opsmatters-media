@@ -78,52 +78,6 @@ public class Project extends Resource<ProjectDetails>
     }
 
     /**
-     * Constructor that takes a spreadsheet row.
-     */
-    public Project(Site site, String code, String[] values) throws DateTimeParseException
-    {
-        this();
-        init();
-
-        setSiteId(site.getId());
-
-        String id = values[0];
-        String pubdate = values[1];
-        String title = values[2];
-        String summary = values[3];
-        String description = values[4];
-        String badges = values[5];
-        String links = values[6];
-        String organisation = values[7];
-        String founded = values[8];
-        String license = values[9];
-        String website = values[10];
-        String url = values[11];
-        String features = values[12];
-        String thumbnail = values[13];
-        String thumbnailText = values[14];
-        String thumbnailTitle = values[15];
-        String createdBy = values[16];
-        String published = values[17];
-
-        setCode(code);
-        setId(Integer.parseInt(id.substring(id.lastIndexOf("-")+1)));
-        setPublishedDateAsString(pubdate);
-        setTitle(title);
-        setSummary(summary);
-        setDescription(description);
-        setBadges(badges);
-        setLinks(links);
-        setFounded(founded);
-        setLicense(license);
-        setWebsite(website);
-        setUrl(url);
-        setFeatures(features);
-        setCreatedBy(createdBy);
-        setPublished(published != null && published.equals("1"));
-    }
-
-    /**
      * Returns the attributes as a JSON object.
      */
     @Override

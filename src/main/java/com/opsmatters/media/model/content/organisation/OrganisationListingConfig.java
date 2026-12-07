@@ -53,13 +53,12 @@ public class OrganisationListingConfig extends ContentConfig<OrganisationListing
     }
 
     /**
-     * Returns the import filename for this configuration.
+     * Returns the full name for this configuration.
      */
     @Override
-    public String getFilename()
+    public String getFullName()
     {
-        return String.format("%s.%s",
-            getType().tag(), XLSX.value());
+        return getType().tag();
     }
 
     /**

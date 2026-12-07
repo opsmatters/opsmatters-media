@@ -47,5 +47,6 @@ public enum NotificationType
     SETTINGS_ERROR,
     SETTINGS_UPDATE,
     ORGANISATION_UPDATE,
-    IMAGE_UPDATE;
+    IMAGE_UPDATE,
+    BACKUP_ALERT;
 }

@@ -34,12 +34,12 @@ import com.opsmatters.media.model.organisation.Organisation;
 import com.opsmatters.media.model.organisation.OrganisationSite;
 import com.opsmatters.media.model.ConfigElement;
 import com.opsmatters.media.model.ConfigParser;
+import com.opsmatters.media.model.FileFormat;
 import com.opsmatters.media.model.content.organisation.OrganisationListing;
 import com.opsmatters.media.model.content.util.ContentImage;
 import com.opsmatters.media.model.content.util.ImageType;
 import com.opsmatters.media.handler.ContentHandler;
 
-import static com.opsmatters.media.model.FileFormat.*;
 import static com.opsmatters.media.model.content.FieldName.*;
 
 /**
@@ -123,15 +123,14 @@ public abstract class ContentConfig<C extends Content> implements FieldSource, C
     }
 
     /**
-     * Returns the import filename for this configuration.
+     * Returns the full name for this configuration.
      */
-    public String getFilename()
+    public String getFullName()
     {
         String ret = "";
         Organisation organisation = Organisations.get(getCode());
         if(organisation != null)
-            ret = String.format("%s-%s.%s",
-                organisation.getFilePrefix(), getType().tag(), XLSX.value());
+            ret = String.format("%s-%s", organisation.getFilePrefix(), getType().tag());
         return ret;
     }
 
@@ -221,11 +220,12 @@ public abstract class ContentConfig<C extends Content> implements FieldSource, C
     /**
      * Populate a content handler using content items from the database.
      */
-    public ContentHandler getContentHandler(Site site, EnvironmentId env, List<C> items)
+    public ContentHandler getContentHandler(Site site, EnvironmentId env, List<C> items, FileFormat format)
         throws IOException, SQLException
     {
         ContentHandler handler = ContentHandler.builder()
-            .useConfig(this)
+            .name(getFullName())
+            .fileFormat(format)
             .withOutput(OutputColumns.get(getType()))
             .withWorkingDirectory(System.getProperty("app.working"))
             .initFile()
@@ -336,10 +336,10 @@ public abstract class ContentConfig<C extends Content> implements FieldSource, C
     /**
      * Populate a content handler using content items from the database.
      */
-    public ContentHandler getContentHandler(Site site, List<C> items)
+    public ContentHandler getContentHandler(Site site, List<C> items, FileFormat format)
         throws IOException, SQLException
     {
-        return getContentHandler(site, null, items);
+        return getContentHandler(site, null, items, format);
     }
 
     /**

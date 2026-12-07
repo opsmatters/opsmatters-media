@@ -80,54 +80,6 @@ public class Tool extends Resource<ToolDetails>
     }
 
     /**
-     * Constructor that takes a spreadsheet row.
-     */
-    public Tool(Site site, String code, String[] values) throws DateTimeParseException
-    {
-        this();
-        init();
-
-        setSiteId(site.getId());
-
-        String id = values[0];
-        String pubdate = values[1];
-        String title = values[2];
-        String summary = values[3];
-        String description = values[4];
-        String organisation = values[5];
-        String website = values[6];
-        String url = values[7];
-        String linkText = values[8];
-        String download = values[9];
-        String downloadText = values[10];
-        String features = values[11];
-        String pricing = values[12];
-        String thumbnail = values[13];
-        String thumbnailText = values[14];
-        String thumbnailTitle = values[15];
-        String createdBy = values[16];
-        String published = values[17];
-        String promote = values[18];
-
-        setCode(code);
-        setId(Integer.parseInt(id.substring(id.lastIndexOf("-")+1)));
-        setPublishedDateAsString(pubdate);
-        setTitle(title);
-        setSummary(summary);
-        setDescription(description);
-        setWebsite(website);
-        setUrl(url);
-        setLinkText(linkText);
-        setDownload(download);
-        setDownloadText(downloadText);
-        setFeatures(features);
-        setPricing(pricing);
-        setCreatedBy(createdBy);
-        setPublished(published != null && published.equals("1"));
-        setPromoted(promote != null && promote.equals("1"));
-    }
-
-    /**
      * Returns the attributes as a JSON object.
      */
     @Override

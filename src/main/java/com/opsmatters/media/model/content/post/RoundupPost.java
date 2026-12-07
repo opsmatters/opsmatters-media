@@ -82,59 +82,6 @@ public class RoundupPost extends Article<RoundupPostDetails> implements LinkedCo
     }
 
     /**
-     * Constructor that takes a spreadsheet row.
-     */
-    public RoundupPost(Site site, String code, String[] values) throws DateTimeParseException
-    {
-        this();
-        init();
-
-        setSiteId(site.getId());
-
-        String id = values[0];
-        String pubdate = values[1];
-        String title = values[2];
-        String summary = values[3];
-        String url = values[4];
-        String organisation = values[5];
-        String tags = values[6];
-        String image = values[7];
-        String imageText = values[8];
-        String imageTitle = values[9];
-        String author = values[10];
-        String authorUrl = values[11];
-        String authorEmail = values[12];
-        String createdBy = values[13];
-        String published = values[14];
-        String promote = values[15];
-        String newsletter = values[16];
-        String featured = values.length > 17 ? values[17] : null;
-        String sponsored = values.length > 18 ? values[18] : null;
-
-        // Remove feeds path from image
-        if(image.indexOf("/") != -1)
-            image = image.substring(image.lastIndexOf("/")+1);
-
-        setCode(code);
-        setId(Integer.parseInt(id.substring(id.lastIndexOf("-")+1)));
-        setPublishedDateAsString(pubdate);
-        setTitle(title);
-        setSummary(summary);
-        setUrl(url, false);
-        setTags(tags);
-        setImage(image);
-        setAuthor(author);
-        setAuthorUrl(authorUrl);
-        setAuthorEmail(authorEmail);
-        setCreatedBy(createdBy);
-        setPublished(published != null && published.equals("1"));
-        setPromoted(promote != null && promote.equals("1"));
-        setNewsletter(newsletter != null && newsletter.equals("1"));
-        setFeatured(featured != null && featured.equals("1"));
-        setSponsored(sponsored != null && sponsored.equals("1"));
-    }
-
-    /**
      * Returns the attributes as a JSON object.
      */
     @Override

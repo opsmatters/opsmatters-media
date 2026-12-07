@@ -587,7 +587,7 @@ public class XlsxWorkbook extends Workbook
         {
             throw new IOException(e);
         }
-        catch(javax.xml.bind.JAXBException e)
+        catch(jakarta.xml.bind.JAXBException e)
         {
             throw new IOException(e);
         }

@@ -39,6 +39,8 @@ public class MySqlClient extends Client
     private DatabaseConfig config;
     private String username = "";
     private String password = "";
+    private int exitCode = -1;
+    private String output = null;
 
     private MySqlClient(String key, DatabaseConfig config)
     {
@@ -173,6 +175,30 @@ public class MySqlClient extends Client
     }
 
     /**
+     * Returns the exit code of the last command execution.
+     */
+    public int getExitCode()
+    {
+        return exitCode;
+    }
+
+    /**
+     * Returns the output of the last command execution.
+     */
+    public String getOutput()
+    {
+        return output;
+    }
+
+    /**
+     * Returns <CODE>true</CODE> if the last command execution had output.
+     */
+    public boolean hasOutput()
+    {
+        return output != null && output.length() > 0;
+    }
+
+    /**
      * Returns the backup filename with the given name and id.
      */
     private String getBackupName(String name, int id)
@@ -201,6 +227,9 @@ public class MySqlClient extends Client
      */
     public boolean backup(File file) throws IOException, InterruptedException
     {
+        exitCode = -1;
+        output = null;
+
         boolean ret = false;
         String name = config.getName();
 
@@ -220,17 +249,11 @@ public class MySqlClient extends Client
                 "--password="+getPassword(),
                 name,
                 "--result-file", file.getPath());
-            if(client.hasOutput())
-                logger.info(client.getOutput());
-            if(client.getExitCode() == 0)
-            {
-                logger.info("Backup completed successfully: "+file.getName());
+
+            if((exitCode = client.getExitCode()) == 0)
                 ret = true;
-            }
-            else
-            {
-                logger.severe("Backup failed: "+client.getExitCode());
-            }
+            if(client.hasOutput())
+                output = client.getOutput();
         }
         finally
         {
@@ -249,6 +272,9 @@ public class MySqlClient extends Client
         if(file == null)
             throw new IllegalArgumentException("missing backup file");
 
+        exitCode = -1;
+        output = null;
+
         boolean ret = false;
         String name = config.getName();
 
@@ -266,17 +292,11 @@ public class MySqlClient extends Client
                 "--user", getUsername(),
                 "--password="+getPassword(),
                 name);
-            if(client.hasOutput())
-                logger.info(client.getOutput());
-            if(client.getExitCode() == 0)
-            {
-                logger.info("Restore completed successfully: "+file.getName());
+
+            if((exitCode = client.getExitCode()) == 0)
                 ret = true;
-            }
-            else
-            {
-                logger.severe("Restore failed: "+client.getExitCode());
-            }
+            if(client.hasOutput())
+                output = client.getOutput();
         }
         finally
         {

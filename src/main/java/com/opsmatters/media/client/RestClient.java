@@ -51,7 +51,7 @@ import org.apache.http.entity.StringEntity;
 import org.apache.http.entity.ByteArrayEntity;
 import org.apache.http.util.EntityUtils;
 
-import static com.opsmatters.media.model.HttpConstants.*;
+import static com.opsmatters.media.model.HttpHeaders.*;
 
 /**
  * Executes REST API calls using methods on a HTTP client.

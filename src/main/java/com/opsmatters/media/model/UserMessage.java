@@ -16,7 +16,6 @@ public enum UserMessage
     ALERT("Alert", false),
     FAILURE("Failure", false),
     ARCHIVED("Archived", false),
-    SYNC("Sync", false),
     ERROR("Error", false);
 
     private String value;

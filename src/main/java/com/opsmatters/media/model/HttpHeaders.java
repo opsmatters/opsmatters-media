@@ -16,16 +16,16 @@
 package com.opsmatters.media.model;
 
 /**
- * Constants related to HTTP requests and responses.
+ * HTTP header names.
  * 
  * @author Gerald Curley (opsmatters)
  */
-public class HttpConstants
+public class HttpHeaders
 {
     /**
      * Private constructor as this class shouldn't be instantiated.
      */
-    private HttpConstants()
+    private HttpHeaders()
     {
     }
 
@@ -34,19 +34,4 @@ public class HttpConstants
     public static final String CONTENT_TYPE = "Content-Type";
     public static final String CONTENT_LENGTH = "Content-Length";
     public static final String USER_AGENT = "User-Agent";
-
-    /**
-     * The default user agent to use with URLConnections to avoid 403 rejection errors
-     */
-    public static final String DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36";
-
-    /**
-     * The default read timeout for a HTTP connection in milliseconds.
-     */
-    public static final int DEFAULT_READ_TIMEOUT = 10000;
-
-    /**
-     * The default connect timeout for a HTTP connection in milliseconds.
-     */
-    public static final int DEFAULT_CONNECT_TIMEOUT = 5000;
 }

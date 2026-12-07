@@ -42,9 +42,12 @@ import com.google.common.io.Files;
 import com.google.common.hash.Hashing;
 import com.google.common.hash.HashCode;
 import org.apache.commons.io.IOUtils;
+import com.opsmatters.media.cache.admin.Parameters;
+import com.opsmatters.media.model.HttpHeaders;
 
-import static com.opsmatters.media.model.HttpConstants.*;
 import static com.opsmatters.media.model.FileFormat.*;
+import static com.opsmatters.media.model.admin.ParameterType.*;
+import static com.opsmatters.media.model.admin.ParameterName.*;
 
 /**
  * A set of utility methods to perform miscellaneous tasks related to files.
@@ -58,6 +61,16 @@ public class FileUtils
     private static final String SUCCESS_RESPONSE = "HTTP\\/1\\.1 20\\d .*";
 
     public static final int DEFAULT_BUFFER_SIZE = 8192;
+
+    /**
+     * The default read timeout for a HTTP connection in milliseconds.
+     */
+    public static final int DEFAULT_READ_TIMEOUT = 10000;
+
+    /**
+     * The default connect timeout for a HTTP connection in milliseconds.
+     */
+    public static final int DEFAULT_CONNECT_TIMEOUT = 5000;
 
     private static Map checksums = new Hashtable(10);
     private static Map manifests = new Hashtable(10);
@@ -164,8 +177,9 @@ public class FileUtils
         // Create default headers if none provided
         if(headers == null)
             headers = new HashMap<String,String>();
-        if(headers.get(USER_AGENT) == null)
-            headers.put(USER_AGENT, DEFAULT_USER_AGENT);
+        if(headers.get(HttpHeaders.USER_AGENT) == null)
+            headers.put(HttpHeaders.USER_AGENT,
+                Parameters.get(SYSTEM, USER_AGENT).getValue());
 
         boolean addingFile = false;
         int fileSize = -1;
@@ -429,8 +443,9 @@ public class FileUtils
         // Create default headers if none provided
         if(headers == null)
             headers = new HashMap<String,String>();
-        if(headers.get(USER_AGENT) == null)
-            headers.put(USER_AGENT, DEFAULT_USER_AGENT);
+        if(headers.get(HttpHeaders.USER_AGENT) == null)
+            headers.put(HttpHeaders.USER_AGENT,
+                Parameters.get(SYSTEM, USER_AGENT).getValue());
 
         try
         {
@@ -508,8 +523,9 @@ public class FileUtils
         // Create default headers if none provided
         if(headers == null)
             headers = new HashMap<String,String>();
-        if(headers.get(USER_AGENT) == null)
-            headers.put(USER_AGENT, DEFAULT_USER_AGENT);
+        if(headers.get(HttpHeaders.USER_AGENT) == null)
+            headers.put(HttpHeaders.USER_AGENT,
+                Parameters.get(SYSTEM, USER_AGENT).getValue());
 
         try
         {
@@ -523,8 +539,8 @@ public class FileUtils
             if(message != null && message.length() > 0) // POST
             {
                 byte[] bytes = message.getBytes("UTF-8");
-                conn.setRequestProperty(CONTENT_TYPE, "application/x-www-form-urlencoded");
-                conn.setRequestProperty(CONTENT_LENGTH, String.valueOf(bytes.length));
+                conn.setRequestProperty(HttpHeaders.CONTENT_TYPE, "application/x-www-form-urlencoded");
+                conn.setRequestProperty(HttpHeaders.CONTENT_LENGTH, String.valueOf(bytes.length));
                 conn.setDoOutput(true);
                 conn.getOutputStream().write(bytes);
             }

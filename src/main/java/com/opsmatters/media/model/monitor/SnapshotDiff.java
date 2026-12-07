@@ -18,6 +18,7 @@ package com.opsmatters.media.model.monitor;
 import java.util.Map;
 import java.util.HashMap;
 import java.io.StringReader;
+import java.io.IOException;
 import org.apache.commons.io.LineIterator;
 import org.apache.commons.text.diff.StringsComparator;
 import com.opsmatters.media.cache.provider.VideoProviders;
@@ -140,9 +141,23 @@ public class SnapshotDiff
         }
         finally
         {
-            iterator1.close();
+            try
+            {
+                        iterator1.close();
+            }
+            catch(IOException e)
+            {
+            }
+
+            try
+            {
+                        iterator2.close();
+            }
+            catch(IOException e)
+            {
+            }
+
             reader1.close();
-            iterator2.close();
             reader2.close();
         }
 

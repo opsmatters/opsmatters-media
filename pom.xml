@@ -48,6 +48,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<slf4j.version>2.0.20</slf4j.version>
 		<aws.sdk.version>2.57.10</aws.sdk.version>
 		<twelvemonkeys.imageio.version>3.15.3</twelvemonkeys.imageio.version>
 		<chartjs.version>2.3.1-SNAPSHOT</chartjs.version>
@@ -290,94 +291,8 @@ media.built.on=${TODAY}
 
   <dependency>
     <groupId>org.docx4j</groupId>
-    <artifactId>docx4j</artifactId>
-    <version>6.1.2</version>
-    <exclusions>
-      <exclusion>
-        <groupId>org.docx4j</groupId>
-        <artifactId>xhtmlrenderer</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.plutext</groupId>
-        <artifactId>jaxb-svg11</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.plutext</groupId>
-        <artifactId>jaxb-xslfo</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.apache.xmlgraphics</groupId>
-        <artifactId>fop</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>net.arnx</groupId>
-        <artifactId>wmf2svg</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.apache.poi</groupId>
-        <artifactId>poi-scratchpad</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.antlr</groupId>
-        <artifactId>antlr-runtime</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.apache.avalon.framework</groupId>
-        <artifactId>avalon-framework-api</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.apache.avalon.framework</groupId>
-        <artifactId>avalon-framework-impl</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.slf4j</groupId>
-        <artifactId>jcl-over-slf4j</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>net.engio</groupId>
-        <artifactId>mbassador</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>com.thedeanda</groupId>
-        <artifactId>lorem</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.apache.httpcomponents</groupId>
-        <artifactId>httpclient</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.apache.httpcomponents</groupId>
-        <artifactId>httpcore</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>com.fasterxml.jackson.core</groupId>
-        <artifactId>jackson-core</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>com.fasterxml.jackson.core</groupId>
-        <artifactId>jackson-databind</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>com.fasterxml.jackson.core</groupId>
-        <artifactId>jackson-annotations</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.apache.xmlgraphics</groupId>
-        <artifactId>xmlgraphics-commons</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>serializer</groupId>
-        <artifactId>serializer</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>org.antlr</groupId>
-        <artifactId>stringtemplate</artifactId>
-      </exclusion>
-      <exclusion>
-        <groupId>antlr</groupId>
-        <artifactId>antlr</artifactId>
-      </exclusion>
-    </exclusions> 
+    <artifactId>docx4j-core</artifactId>
+    <version>17.3.7</version>
   </dependency>
 
   <dependency>
@@ -831,13 +746,25 @@ media.built.on=${TODAY}
   <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-api</artifactId>
-    <version>2.0.20</version>
+    <version>${slf4j.version}</version>
+  </dependency>
+
+  <dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-jdk14</artifactId>
+    <version>${slf4j.version}</version>
   </dependency>
 
   <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>jul-to-slf4j</artifactId>
-    <version>2.0.20</version>
+    <version>${slf4j.version}</version>
+  </dependency>
+
+  <dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>log4j-over-slf4j</artifactId>
+    <version>${slf4j.version}</version>
   </dependency>
 
   <dependency>

@@ -34,12 +34,11 @@ import com.jcraft.jsch.SftpException;
 import com.opsmatters.media.model.Formats;
 import com.opsmatters.media.model.FileFormat;
 import com.opsmatters.media.model.system.Environment;
-import com.opsmatters.media.model.content.ContentConfig;
 import com.opsmatters.media.client.shell.SshClient;
 import com.opsmatters.media.client.aws.AwsS3Client;
 import com.opsmatters.media.util.StringUtils;
-import com.opsmatters.media.util.FileUtils;
 
+import static com.opsmatters.media.model.FileFormat.*;
 import static com.opsmatters.media.model.content.FieldName.*;
 import static com.opsmatters.media.client.shell.SshClient.ChannelType.*;
 
@@ -52,13 +51,14 @@ public class ContentHandler
 {
     private static final Logger logger = Logger.getLogger(ContentHandler.class.getName());
 
+    public static final FileFormat DEFAULT_FORMAT = CSV;
     public static final String DEFAULT_SHEET = "Sheet1";
 
     private static Map<String,SshClient> sshClients = new HashMap<String,SshClient>();
     private static AwsS3Client s3client;
 
     private String name = "";
-    private String filename = "";
+    private FileFormat fileFormat = DEFAULT_FORMAT;
     private String sheet = DEFAULT_SHEET;
     private List<String[]> lines;
     private Map<String,String> output;
@@ -68,14 +68,14 @@ public class ContentHandler
     private String region;
 
     /**
-     * Default constructor.
+     * Private constructor.
      */
-    public ContentHandler()
+    private ContentHandler()
     {
     }
 
     /**
-     * Returns the name of this content.
+     * Returns the name of this content handler.
      */
     public String getName()
     {
@@ -83,7 +83,7 @@ public class ContentHandler
     }
 
     /**
-     * Sets the name of this content.
+     * Sets the name of this content handler.
      */
     public void setName(String name)
     {
@@ -91,12 +91,27 @@ public class ContentHandler
     }
 
     /**
-     * Sets the content configuration for the handler.
+     * Returns the file format of this content handler.
      */
-    public void setConfig(ContentConfig config)
+    public FileFormat getFileFormat()
     {
-        setName(config.getName());
-        setFilename(config.getFilename());
+        return fileFormat;
+    }
+
+    /**
+     * Sets the file format of this content handler.
+     */
+    public void setFileFormat(FileFormat fileFormat)
+    {
+        this.fileFormat = fileFormat;
+    }
+
+    /**
+     * Returns the filename for this content handler.
+     */
+    public String getFilename()
+    {
+        return String.format("%s.%s", getName(), fileFormat.value());
     }
 
     /**
@@ -117,23 +132,7 @@ public class ContentHandler
     }
 
     /**
-     * Returns the filename of this content.
-     */
-    public String getFilename()
-    {
-        return filename;
-    }
-
-    /**
-     * Sets the filename of this content.
-     */
-    public void setFilename(String filename)
-    {
-        this.filename = filename;
-    }
-
-    /**
-     * Returns the worksheet of this content.
+     * Returns the worksheet of this content handler.
      */
     public String getSheet()
     {
@@ -141,7 +140,7 @@ public class ContentHandler
     }
 
     /**
-     * Sets the worksheet of this content.
+     * Sets the worksheet of this content handler.
      */
     public void setSheet(String sheet)
     {
@@ -322,7 +321,7 @@ public class ContentHandler
      */
     public void initFile() throws IOException
     {
-        initFile(filename);
+        initFile(getFilename());
     }
 
     /**
@@ -340,7 +339,7 @@ public class ContentHandler
      */
     public void readFile() throws IOException
     {
-        readFile(filename, sheet);
+        readFile(getFilename(), getSheet());
     }
 
     /**
@@ -399,7 +398,7 @@ public class ContentHandler
      */
     public boolean readFileFromBucket(String bucket) throws IOException
     {
-        return readFileFromBucket(filename, sheet, bucket);
+        return readFileFromBucket(getFilename(), getSheet(), bucket);
     }
 
     /**
@@ -496,27 +495,11 @@ public class ContentHandler
     }
 
     /**
-     * Returns the CSV filename for the current filename.
-     */
-    public String getCsvFilename()
-    {
-        return getCsvFilename(filename);
-    }
-
-    /**
-     * Returns the CSV filename for the given filename.
-     */
-    public String getCsvFilename(String filename)
-    {
-        return FileUtils.getName(filename)+FileFormat.CSV.ext();
-    }
-
-    /**
      * Write the lines to the worksheet at the given filename in the working directory.
      */
     public void writeFile() throws IOException
     {
-        writeFile(filename, sheet);
+        writeFile(getFilename(), getSheet());
     }
 
     /**
@@ -615,7 +598,7 @@ public class ContentHandler
      */
     public void copyFile(String directory) throws IOException
     {
-        copyFile(filename, directory);
+        copyFile(getFilename(), directory);
     }
 
     /**
@@ -640,7 +623,7 @@ public class ContentHandler
      */
     public void copyFileToHost(String directory, Environment environment) throws IOException
     {
-        copyFileToHost(filename, directory, environment);
+        copyFileToHost(getFilename(), directory, environment);
     }
 
     /**
@@ -751,7 +734,7 @@ public class ContentHandler
      */
     public void copyFileToBucket(String bucket) throws IOException
     {
-        copyFileToBucket(filename, bucket);
+        copyFileToBucket(getFilename(), bucket);
     }
 
     /**
@@ -796,7 +779,7 @@ public class ContentHandler
      */
     public void deleteFile()
     {
-        deleteFile(filename);
+        deleteFile(getFilename());
     }
 
     /**
@@ -831,9 +814,25 @@ public class ContentHandler
          * @param config The config file
          * @return This object
          */
-        public Builder useConfig(ContentConfig config)
+        /**
+         * Sets the name of the handler.
+         * @param name The handler name
+         * @return This object
+         */
+        public Builder name(String name)
         {
-            handler.setConfig(config);
+            handler.setName(name);
+            return this;
+        }
+
+        /**
+         * Sets the file format to use with the handler.
+         * @param fileFormat The handler file format
+         * @return This object
+         */
+        public Builder fileFormat(FileFormat fileFormat)
+        {
+            handler.setFileFormat(fileFormat);
             return this;
         }
 

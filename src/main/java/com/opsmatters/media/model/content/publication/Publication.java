@@ -88,66 +88,6 @@ public class Publication extends Resource<PublicationDetails>
     }
 
     /**
-     * Constructor that takes a spreadsheet row.
-     */
-    public Publication(Site site, String code, String[] values) throws DateTimeParseException
-    {
-        this();
-        init();
-
-        setSiteId(site.getId());
-
-        // Throw exception if there are not enough columns
-        //   - probably means the image, imageText and imageTitle columns are missing
-        if(values.length < 20)
-            throw new IllegalStateException("Sheet has incorrect number of columns");
-
-        String id = values[0];
-        String pubdate = values[1];
-        String title = values[2];
-        String summary = values[3];
-        String description = values[4];
-        String url = values[5];
-        String linkText = values[6];
-        String organisation = values[7];
-        String publicationType = values[8];
-        String tags = values[9];
-        String image = values[10];
-        String imageText = values[11];
-        String imageTitle = values[12];
-        String thumbnail = values[13];
-        String thumbnailText = values[14];
-        String thumbnailTitle = values[15];
-        String author = values[16];
-        String authorEmail = values[17];
-        String createdBy = values[18];
-        String published = values[19];
-        String promote = values[20];
-        String canonicalUrl = values.length > 21 ? values[21] : "";
-
-        // Remove feeds path from image
-        if(image.indexOf("/") != -1)
-            image = image.substring(image.lastIndexOf("/")+1);
-
-        setCode(code);
-        setId(Integer.parseInt(id.substring(id.lastIndexOf("-")+1)));
-        setPublishedDateAsString(pubdate);
-        setTitle(title);
-        setSummary(summary);
-        setDescription(description);
-        setImage(image);
-        setUrl(url, false);
-        setLinkText(linkText);
-        setPublicationType(publicationType);
-        setTags(tags);
-        setAuthorEmail(authorEmail);
-        setCreatedBy(createdBy);
-        setPublished(published != null && published.equals("1"));
-        setPromoted(promote != null && promote.equals("1"));
-        setCanonicalUrl(canonicalUrl);
-    }
-
-    /**
      * Returns the attributes as a JSON object.
      */
     @Override
