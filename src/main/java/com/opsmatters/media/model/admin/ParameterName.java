@@ -58,7 +58,7 @@ public enum ParameterName
     SUSPECT_WORDS("suspect-words"),
     USER_AGENT("user-agent"),
     LAST_ACTIVITY("last-activity"),
-    SHUTDOWN("shutdown"),
+    LAST_BACKUP("last-backup"),
     AUTO_SHUTDOWN("auto-shutdown"),
     AUTO_STOP("auto-stop"),
     PAYMENT_METHOD("payment-method"),
