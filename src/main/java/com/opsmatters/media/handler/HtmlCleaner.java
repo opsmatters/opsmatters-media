@@ -669,6 +669,43 @@ public class HtmlCleaner
     }
 
     /**
+     * Returns <CODE>true</CODE> if the given string contains an endorsed link.
+     * @param str The string to search
+     * @return <CODE>true</CODE> if the given string contains an endorsed link.
+     */
+    public static boolean hasEndorsedLink(String str)
+    {
+        return HtmlDocument.hasEndorsedLink(str);
+    }
+
+    /**
+     * Fixes endorsed links.
+     * @param str The string to amend
+     * @return The amended string.
+     */
+    public static String fixEndorsedLinks(String str)
+    {
+        return HtmlDocument.builder(str)
+            .fixEndorsedLinks()
+            .get();
+    }
+
+    /**
+     * Returns the list of endorsed link messages for the given string.
+     * @param str The string to search
+     * @return the list of endorsed link messages for the given string
+     */
+    public static List<String> getEndorsedLinks(String str)
+    {
+        List<String> messages = HtmlDocument.getEndorsedLinkMessages(str);
+
+        for(String message : messages)
+            logger.warning("Found "+message);
+
+        return messages;
+    }
+
+    /**
      * Returns the list of suspect word messages for the given string.
      * @param str The string to search
      * @return the list of suspect word messages for the given string

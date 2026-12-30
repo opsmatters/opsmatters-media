@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
+import java.util.logging.Logger;
 import com.opsmatters.media.cache.provider.ImageProviders;
 import com.opsmatters.media.util.StringUtils;
 
@@ -32,6 +33,8 @@ import com.opsmatters.media.util.StringUtils;
  */
 class HtmlDocument
 {
+    private static final Logger logger = Logger.getLogger(HtmlDocument.class.getName());
+
     private static final String START_ATTR = " start=";
     private static final String STYLE_ATTR = " style=";
 
@@ -61,6 +64,11 @@ class HtmlDocument
     private static final String OPEN_SPAN = "<span.*?>";
     private static final String CLOSE_SPAN = "</span>";
 
+    private static final String REL_NOFOLLOW = "nofollow";
+    private static final String REL_NOOPENER = "noopener";
+    private static final String REL_NOREFERRER = "noreferrer";
+    private static final String[] REL_VALUES = { REL_NOFOLLOW, REL_NOOPENER, REL_NOREFERRER };
+
     private static Pattern DATA_ATTR_PATTERN = Pattern.compile(" data-[-\\w]+=", Pattern.DOTALL);
     private static Pattern DIR_ATTR_PATTERN = Pattern.compile(" dir=\"[lr]t[rl]\"", Pattern.DOTALL);
     private static Pattern ANCHOR_TEXT_PATTERN = Pattern.compile("(.*?)(<a.*?>.*?</a>)(.*)", Pattern.DOTALL);
@@ -70,6 +78,7 @@ class HtmlDocument
     private static Pattern ANCHOR_ATTR_PATTERN = Pattern.compile("<a(.*?)>", Pattern.DOTALL);
     private static Pattern ANCHOR_ATTR_CONTENT_PATTERN = Pattern.compile("<a(.*?)>(.+?)</a>", Pattern.DOTALL);
     private static Pattern HREF_PATTERN = Pattern.compile(" href=\"(.+?)\"", Pattern.DOTALL);
+    private static Pattern REL_PATTERN = Pattern.compile(" rel=\"(.+?)\"", Pattern.DOTALL);
     private static Pattern SPAN_PATTERN = Pattern.compile(OPEN_SPAN, Pattern.DOTALL);
     private static Pattern DIV_CONTENT_PATTERN = Pattern.compile("<div>(.+?)</div>", Pattern.DOTALL);
     private static Pattern SECTION_CONTENT_PATTERN = Pattern.compile("<section>(.+?)</section>", Pattern.DOTALL);
@@ -603,7 +612,6 @@ class HtmlDocument
             String attr = m.group(1);
             String anchor = m.group(2);
 
-
             if(anchor.startsWith(NBSP_CHAR) || anchor.endsWith(NBSP_CHAR)
                 || anchor.startsWith(NNBSP_CHAR) || anchor.endsWith(NNBSP_CHAR)
                 || anchor.startsWith(NBSP_ENTITY) || anchor.endsWith(NBSP_ENTITY)
@@ -661,6 +669,107 @@ class HtmlDocument
                 // Replace http:// in title and href in attributes
                 doc = doc.replace(whole, String.format("<a%s>",
                     attr.replace(HTTP_PROTOCOL, HTTPS_PROTOCOL)));
+            }
+        }
+    }
+
+    /**
+     * Returns <CODE>true</CODE> if the HTML document contains an endorsed link.
+     * @param doc The HTML document to search
+     * @return <CODE>true</CODE> if the HTML document contains an endorsed link.
+     */
+    public static boolean hasEndorsedLink(String doc)
+    {
+        boolean ret = false;
+
+        Matcher m = ANCHOR_ATTR_CONTENT_PATTERN.matcher(doc);
+        while (m.find() && !ret)
+        {
+            String whole = m.group(0);
+            String attr = m.group(1);
+
+            Matcher hrefMatcher = HREF_PATTERN.matcher(attr);
+            if(hrefMatcher.find())
+            {
+                String href = hrefMatcher.group(1);
+                if(href.startsWith(MAILTO_PROTOCOL)) // Not a site link
+                    continue;
+            }
+
+            Matcher relMatcher = REL_PATTERN.matcher(attr);
+            if(relMatcher.find())
+            {
+                String rel = relMatcher.group(1);
+                if(rel.indexOf(REL_NOFOLLOW) == -1)
+                {
+                        ret = true;
+                }
+            }
+            else
+            {
+                ret = true;
+            }
+        }
+
+        return ret;
+    }
+
+    /**
+     * Fix endorsed links in the HTML document.
+     */
+    public void fixEndorsedLinks()
+    {
+        Matcher m = ANCHOR_ATTR_CONTENT_PATTERN.matcher(doc);
+
+        while(m.find())
+        {
+            String whole = m.group(0);
+            String attr = m.group(1);
+            String anchor = m.group(2);
+
+            Matcher hrefMatcher = HREF_PATTERN.matcher(attr);
+            if(hrefMatcher.find())
+            {
+                String href = hrefMatcher.group(1);
+                if(href.startsWith(MAILTO_PROTOCOL)) // Not a site link
+                    continue;
+            }
+
+            String rel = "";
+            String oldRel = null;
+            Matcher relMatcher = REL_PATTERN.matcher(attr);
+            if(relMatcher.find())
+            {
+                rel = relMatcher.group(1);
+                oldRel = rel;
+            }
+
+            boolean changed = false;
+            for(String value : REL_VALUES)
+            {
+                if(rel.indexOf(value) == -1)
+                {
+                    if(rel.length() > 0)
+                        rel += " ";
+                    rel += value;
+                    changed = true;
+                }
+            }
+
+            if(oldRel != null)
+            {
+                attr = attr.replace(String.format(" rel=\"%s\"", oldRel),
+                    String.format(" rel=\"%s\"", rel));
+            }
+            else // Add to the end
+            {
+                attr = String.format("%s rel=\"%s\"", attr, rel);
+            }
+
+            if(changed)
+            {
+                doc = doc.replace(whole,
+                    String.format("<a%s>%s</a>", attr, anchor));
             }
         }
     }
@@ -1728,6 +1837,48 @@ class HtmlDocument
     }
 
     /**
+     * Returns the list of endorsed link messages for the HTML document.
+     * @return The list of endorsed link messages for the HTML document
+     */
+    public static List<String> getEndorsedLinkMessages(String doc)
+    {
+        List<String> ret = new ArrayList<String>();
+
+        Matcher m = ANCHOR_ATTR_CONTENT_PATTERN.matcher(doc);
+
+        while(m.find())
+        {
+            String whole = m.group(0);
+            String attr = m.group(1);
+            String content = m.group(2);
+
+            Matcher hrefMatcher = HREF_PATTERN.matcher(attr);
+            if(hrefMatcher.find())
+            {
+                String href = hrefMatcher.group(1);
+                if(href.startsWith(MAILTO_PROTOCOL)) // Not a site link
+                    continue;
+            }
+
+            Matcher relMatcher = REL_PATTERN.matcher(attr);
+            if(relMatcher.find())
+            {
+                String rel = relMatcher.group(1);
+                if(rel.indexOf(REL_NOFOLLOW) == -1)
+                {
+                    ret.add(String.format("link with endorsed rel: %s", StringUtils.normalise(whole)));
+                }
+            }
+            else
+            {
+                ret.add(String.format("link with missing rel: %s", StringUtils.normalise(whole)));
+            }
+        }
+
+        return ret;
+    }
+
+    /**
      * Returns the list of image source messages in the HTML document
      * @return The list of image source messages in the HTML document
      */
@@ -2038,6 +2189,16 @@ class HtmlDocument
         public Builder fixBadProtocolLinks()
         {
             ret.fixBadProtocolLinks();
+            return this;
+        }
+
+        /**
+         * Fixes endorsed links.
+         * @return This object
+         */
+        public Builder fixEndorsedLinks()
+        {
+            ret.fixEndorsedLinks();
             return this;
         }
 
