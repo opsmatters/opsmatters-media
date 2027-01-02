@@ -165,8 +165,6 @@ public class LinkedInClient extends Client implements SocialClient
         if(debug())
             logger.info("Creating linkedin client: "+channel.getCode());
 
-//GERALD
-logger.info("LinkedInClient.create:1: verificationCode="+hasVerificationCode());
         // If a verification code has been provided,
         //   use it to generate an access token
         if(hasVerificationCode())
@@ -175,8 +173,6 @@ logger.info("LinkedInClient.create:1: verificationCode="+hasVerificationCode());
             {
                 writeCredentials();
             }
-//GERALD
-logger.info("LinkedInClient.create:2: accessToken="+hasAccessToken());
         }
 
         // Create the client and connections
@@ -204,11 +200,6 @@ logger.info("LinkedInClient.create:2: accessToken="+hasAccessToken());
         com.echobox.api.linkedin.client.LinkedInClient client = new DefaultLinkedInClient(Version.DEFAULT_VERSION);
         com.echobox.api.linkedin.client.LinkedInClient.AccessToken token = client.obtainUserAccessToken(getAppId(),
             getAppSecret(), getRedirectUri(), getVerificationCode());
-//GERALD
-if(token.getAccessToken() != null)
-logger.info("LinkedInClient.refreshAccessToken:1: accessToken="+token.getAccessToken().length());
-else
-logger.info("LinkedInClient.refreshAccessToken:1a: accessToken=null");
         setAccessToken(token.getAccessToken());
         setVerificationCode("");
 
@@ -223,8 +214,6 @@ logger.info("LinkedInClient.refreshAccessToken:1a: accessToken=null");
      */
     public void writeCredentials() throws IOException
     {
-//GERALD
-logger.info("LinkedInClient.writeCredentials:1");
         String directory = System.getProperty("app.auth", ".");
 
         File file = new File(directory, OAUTH_SUFFIX);
@@ -237,8 +226,6 @@ logger.info("LinkedInClient.writeCredentials:1");
         obj.put("accessToken", getAccessToken());
         obj.put("verificationCode", getVerificationCode());
         FileUtils.writeStringToFile(file, obj.toString(2), "UTF-8");
-//GERALD
-logger.info("LinkedInClient.writeCredentials:2:success");
     }
 
     /**
